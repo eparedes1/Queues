@@ -75,29 +75,61 @@ public class RandomizedQueue<Item> implements Iterable<Item> {
     }
 
     private class RandomizedQueueIterator implements Iterator<Item> {
-        private int n = 0;
-        
-        public boolean hasNext() {
-            return queue[n + 1] != null;
+        private int i = 0;
+        private Item[] shuffledqueue;
+
+        RandomizedQueueIterator(){
+            shuffledqueue = (Item[]) new Object[n];
+            for (int j = 0; j < n; j++) {
+                shuffledqueue[j] = queue[j];
+            }
+            StdRandom.shuffle(shuffledqueue);
         }
+
+        public boolean hasNext() {
+             return i < shuffledqueue.length;
+            }
+
         
+        //checks for next element and returns it, if not throws exception. 
         public Item next() {
             if (!hasNext()) {
                 throw new java.util.NoSuchElementException("No more elements");
             }
-            Item next = queue[n+1];
-            return next;
+            else{
+                Item next = shuffledqueue[i];
+                i++;
+                return next;
+                }
         }
+
         public void remove(){
-            throw new UnsupportedOperationException("Unsupported method");
-        }
+        throw new UnsupportedOperationException("Unsupported method");
+        }       
     }
+        
     // return an independent iterator over items in random order
     public Iterator<Item> iterator(){
         return new RandomizedQueueIterator();
     }
+       
 
     // unit testing (required)
-    public static void main(String[] args)
+ public static void main(String[] args) {
+    RandomizedQueue<Integer> rq = new RandomizedQueue<>();
+    StdOut.println("Empty: " + rq.isEmpty());
+    rq.enqueue(10);
+    rq.enqueue(20);
+    rq.enqueue(30);
+    StdOut.println("Size: " + rq.size());
+    StdOut.println("Sample: " + rq.sample());
+
+    for (int item : rq) {
+        StdOut.println("Iterated: " + item);
+    }
+
+    StdOut.println("Dequeued: " + rq.dequeue());
+    StdOut.println("Size after dequeue: " + rq.size());
+}
 
 }

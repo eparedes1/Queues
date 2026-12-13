@@ -111,7 +111,7 @@ public class Deque<Item> implements Iterable<Item> {
         private Node current = first;
 
         public boolean hasNext() {
-            return current.next != null;
+            return current != null;
         }
         public Item next() {
             if (!hasNext()) {
